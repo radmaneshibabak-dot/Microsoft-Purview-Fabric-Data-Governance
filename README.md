@@ -2,6 +2,8 @@
 
 **Data Governance und automatisierte Datenintegration in der Energiewirtschaft** · Babak Radmaneshi
 
+*Eigenes Lernprojekt mit Hilfe von KI · Dezember 2026*
+
 [Fallstudie als PDF öffnen · 16 Seiten](./Fallstudie_Data_Governance_Microsoft_Fabric.pdf)
 
 Wann ist ein Monatsbericht belastbar? In meinem Prototyp liefen beide Datenimporte zweimal erfolgreich. Trotzdem konnte ich nur vier von acht Messzeilen direkt für die regionale Auswertung verwenden.
@@ -31,7 +33,15 @@ Vier der sechs bekannten Kunden hatten einen verwertbaren Monatswert. Für die e
 
 Für das Datenprodukt „Monatsverbrauch nach Region“ habe ich die Verantwortung von Data Owner und Data Steward beschrieben, die Kunden-ID als kritisches Datenelement definiert und Freigabekriterien formuliert. Die Fallstudie zeigt außerdem, wie sich ein auffälliger Berichtswert bis zur Quelldatei zurückverfolgen lässt.
 
+**Hinweis zu Purview** · Microsoft stellt die Data-Governance-Funktionen von Purview zum 12.11.2027 ein und setzt dafür künftig auf Microsoft Fabric mit dem OneLake-Katalog ([Microsoft Learn](https://learn.microsoft.com/purview/data-governance-overview)).
+
 **Projektumfang** · Die Daten sind simuliert. Eine JSON-Datei bildet eine API-Antwort nach. Die Pipeline wurde manuell gestartet, die SQL-Prüfungen separat ausgeführt. Den OneLake-Katalog und die Herkunftsansicht habe ich in Fabric genutzt. Purview Data Map und Unified Catalog dienten als konzeptionelle Grundlage.
+
+## Dateien
+
+- **Daten** · [Kunden.csv](./daten/Kunden.csv) und [Messwerte.json](./daten/Messwerte.json), simuliert
+- **SQL** · [Zeilenzahlen](./sql/01_zeilenzahlen.sql), [Duplikate](./sql/02_duplikate.sql), [fehlende Werte und Nullverbrauch](./sql/03_fehlende_und_nullwerte.sql), [Wertebereich und Kundenbezug](./sql/04_wertebereich_und_kundenbezug.sql)
+- **DAX** · [Measure Gesamtverbrauch kWh](./dax/Gesamtverbrauch_kWh.dax)
 
 ## Orientierung in der Fallstudie
 

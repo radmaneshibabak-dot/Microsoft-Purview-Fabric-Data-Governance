@@ -1,0 +1,15 @@
+Gesamtverbrauch kWh =
+SUMX(
+    SUMMARIZE(
+        FILTER(
+            messwerte,
+            NOT ISBLANK(messwerte[kWh]) &&
+            messwerte[kWh] >= 0 &&
+            NOT ISBLANK(RELATED(kunden[CustID]))
+        ),
+        messwerte[CID],
+        messwerte[Monat],
+        messwerte[kWh]
+    ),
+    messwerte[kWh]
+)
